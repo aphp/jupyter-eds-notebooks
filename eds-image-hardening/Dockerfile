@@ -62,10 +62,11 @@ COPY --chown=${NB_USER}:${NB_GID} "./eds-image-hardening/config/conda-base-env-u
 COPY --chown=${NB_USER}:${NB_GID} "./eds-image-hardening/config/.condarc" "${CONDA_DIR}/.condarc"
 
 # Installing environment dependencies according to the YAML env file copied earlier
-RUN mamba env update --name base
-RUN mamba install --file "${CONDA_DIR}"/conda-base-env-update.yaml && \
+# Installing environment dependencies
+RUN mamba env update \
+        --name base \
+        --file "${CONDA_DIR}/conda-base-env-update.yaml" && \
     mamba clean --all -f -y
-
 RUN jupyter labextension update --all
 
 # Disabling unwanted extensions & locking the extension manager
@@ -80,16 +81,28 @@ RUN jupyter labextension disable \
 USER root
 
 # Add nodejs tools
-COPY  "./eds-image-hardening/config/npm-packages.txt" "/tmp/npm-packages.txt"
+# COPY  "./eds-image-hardening/config/npm-packages.txt" "/tmp/npm-packages.txt"
 
-RUN xargs npm cache clean --force && \
-    xargs npm install -g npm@latest &&\
-    xargs npm install -g < /tmp/npm-packages.txt &&\
-    xargs npm install -g npm-check-updates &&\
-    xargs npm cache clean --force
+# RUN xargs npm cache clean --force && \
+#     xargs npm install -g npm@latest &&\
+#     xargs npm install -g < /tmp/npm-packages.txt &&\
+#     xargs npm install -g npm-check-updates &&\
+#     xargs npm cache clean --force
 
- # Clean up
-RUN rm  /tmp/npm-packages.txt
+#  # Clean up
+# RUN rm  /tmp/npm-packages.txt
+
+WORKDIR /opt/jupyter-language-servers
+
+COPY "./eds-image-hardening/config/npm-packages.json" "./package.json"
+
+RUN npm install -g npm@latest && \
+    npm install --omit=dev && \
+    npm cache clean --force
+
+# Expose language server executables
+ENV PATH="/opt/jupyter-language-servers/node_modules/.bin:${PATH}"
+
 
 # Setting permissions and freezing base env
 RUN fix-permissions "/home/${NB_USER}" && \

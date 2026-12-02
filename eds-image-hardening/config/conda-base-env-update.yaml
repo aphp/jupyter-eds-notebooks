@@ -1,4 +1,8 @@
 dependencies:
+  ## Security
+  - certifi>=2026.10.18
+  - ca-certificates>=2026.10.19
+
   ## Enhanced prompt
   - starship
 
@@ -32,7 +36,6 @@ dependencies:
   - voila
 
   # utilitaire
-  - certifi>=2026.10.19 # Fix CVE by upgrading required lib
   - conda-rattler-solver==26.10.1
   - uv
   - pipdeptree
