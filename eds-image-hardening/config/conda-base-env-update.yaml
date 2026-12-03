@@ -1,5 +1,6 @@
 dependencies:
   ## Security
+  - pip>=26.2.2
   - certifi>=2026.10.18
   - ca-certificates>=2026.10.19
 

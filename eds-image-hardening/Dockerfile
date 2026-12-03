@@ -67,6 +67,7 @@ RUN mamba env update \
         --name base \
         --file "${CONDA_DIR}/conda-base-env-update.yaml" && \
     mamba clean --all -f -y
+
 RUN jupyter labextension update --all
 
 # Disabling unwanted extensions & locking the extension manager
