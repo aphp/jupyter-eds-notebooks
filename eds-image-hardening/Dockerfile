@@ -104,6 +104,7 @@ RUN npm install -g npm@latest && \
 # Expose language server executables
 ENV PATH="/opt/jupyter-language-servers/node_modules/.bin:${PATH}"
 
+WORKDIR "${HOME}"
 
 # Setting permissions and freezing base env
 RUN fix-permissions "/home/${NB_USER}" && \
