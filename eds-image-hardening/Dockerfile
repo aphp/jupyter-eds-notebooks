@@ -83,7 +83,13 @@ USER root
 
 # Add nodejs tools
 # COPY  "./eds-image-hardening/config/npm-packages.txt" "/tmp/npm-packages.txt"
+# COPY  "./eds-image-hardening/config/npm-packages.txt" "/tmp/npm-packages.txt"
 
+# RUN xargs npm cache clean --force && \
+#     xargs npm install -g npm@latest &&\
+#     xargs npm install -g < /tmp/npm-packages.txt &&\
+#     xargs npm install -g npm-check-updates &&\
+#     xargs npm cache clean --force
 # RUN xargs npm cache clean --force && \
 #     xargs npm install -g npm@latest &&\
 #     xargs npm install -g < /tmp/npm-packages.txt &&\
