@@ -80,28 +80,6 @@ RUN jupyter labextension disable \
 # Switching to root user to set all permissions after packages installations
 USER root
 
-# Add nodejs tools
-# COPY  "./eds-image-hardening/config/npm-packages.txt" "/tmp/npm-packages.txt"
-<<<<<<< HEAD
-# COPY  "./eds-image-hardening/config/npm-packages.txt" "/tmp/npm-packages.txt"
-=======
->>>>>>> origin/main
-
-# RUN xargs npm cache clean --force && \
-#     xargs npm install -g npm@latest &&\
-#     xargs npm install -g < /tmp/npm-packages.txt &&\
-#     xargs npm install -g npm-check-updates &&\
-#     xargs npm cache clean --force
-<<<<<<< HEAD
-# RUN xargs npm cache clean --force && \
-#     xargs npm install -g npm@latest &&\
-#     xargs npm install -g < /tmp/npm-packages.txt &&\
-#     xargs npm install -g npm-check-updates &&\
-#     xargs npm cache clean --force
-
-#  # Clean up
-# RUN rm  /tmp/npm-packages.txt
-
 WORKDIR /opt/jupyter-language-servers
 
 COPY "./eds-image-hardening/config/npm-packages.json" "./package.json"
@@ -114,23 +92,6 @@ RUN npm install -g npm@latest && \
 ENV PATH="/opt/jupyter-language-servers/node_modules/.bin:${PATH}"
 
 WORKDIR "${HOME}"
-=======
-
-#  # Clean up
-# RUN rm  /tmp/npm-packages.txt
-
-WORKDIR /opt/jupyter-language-servers
-
-COPY "./eds-image-hardening/config/npm-packages.json" "./package.json"
-
-RUN npm install -g npm@latest && \
-    npm install --omit=dev && \
-    npm cache clean --force
-
-# Expose language server executables
-ENV PATH="/opt/jupyter-language-servers/node_modules/.bin:${PATH}"
-
->>>>>>> origin/main
 
 # Setting permissions and freezing base env
 RUN fix-permissions "/home/${NB_USER}" && \
