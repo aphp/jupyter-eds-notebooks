@@ -124,7 +124,6 @@ ENV PYTHONNOUSERSITE=1
 # Setting MAMBA_ROOT_PREFIX to avoir warnings
 ENV MAMBA_ROOT_PREFIX="${CONDA_DIR}"
 
-
 # Copying jupyter config templates
 COPY --chown=${NB_USER}:${NB_GID} ./eds-image-hardening/config/templates/ /opt/jupyter/templates
 # Copying eds-notebook init script
