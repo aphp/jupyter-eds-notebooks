@@ -62,7 +62,6 @@ COPY --chown=${NB_USER}:${NB_GID} "./eds-image-hardening/config/conda-base-env-u
 COPY --chown=${NB_USER}:${NB_GID} "./eds-image-hardening/config/.condarc" "${CONDA_DIR}/.condarc"
 
 # Installing environment dependencies according to the YAML env file copied earlier
-# Installing environment dependencies
 RUN mamba env update \
         --name base \
         --file "${CONDA_DIR}/conda-base-env-update.yaml" && \
